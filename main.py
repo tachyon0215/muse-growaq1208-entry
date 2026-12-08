@@ -10,6 +10,7 @@ finished picture as the reason to return and mint.
 import os
 from pathlib import Path
 
+# The sealed entry sentence: one line, exactly as submitted to the judge.
 TEXT_BODY = 'Make each daily check-in earn one piece of a seven-day badge puzzle that can only be minted when all seven pieces are collected, so a missed day leaves a visible gap and finishing the picture gives users a reason to return daily.'
 TEXT = TEXT_BODY + "\n"
 MAX_CHARS = 240
@@ -22,6 +23,7 @@ def main() -> None:
         raise ValueError("entry length out of range")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     out_dir.mkdir(parents=True, exist_ok=True)
+    # Write as raw UTF-8 bytes so the trailing newline is preserved exactly.
     (out_dir / "entry.txt").write_bytes(TEXT.encode("utf-8"))
 
 
